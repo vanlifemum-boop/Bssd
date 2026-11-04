@@ -72,13 +72,46 @@
       var fields = form.elements;
       var area = fields.namedItem("bereich");
       var areaText = area.options[area.selectedIndex].text;
-      var body = "Name: " + fields.namedItem("name").value + "\n" +
-        "E-Mail: " + fields.namedItem("email").value + "\n" +
-        (fields.namedItem("telefon").value ? "Telefon: " + fields.namedItem("telefon").value + "\n" : "") +
-        "Bereich: " + areaText + "\n\n" + fields.namedItem("nachricht").value;
-      location.href = "mailto:" + encodeURIComponent(recipient) +
-        "?subject=" + encodeURIComponent("Anfrage: " + areaText) + "&body=" + encodeURIComponent(body);
-      if (status) status.textContent = "Die Nachricht ist für Ihr E-Mail-Programm vorbereitet. Bitte senden Sie sie dort ab. Falls sich kein Programm öffnet, nutzen Sie die angegebene E-Mail-Adresse.";
+      var data = {
+        Name: fields.namedItem("name").value,
+        "E-Mail": fields.namedItem("email").value,
+        Telefon: fields.namedItem("telefon").value || "–",
+        Bereich: areaText,
+        Nachricht: fields.namedItem("nachricht").value,
+        _replyto: fields.namedItem("email").value,
+        _subject: "Neue Anfrage über die BSSD-Website: " + areaText,
+        _template: "table",
+        _honey: fields.namedItem("_honey").value
+      };
+      var setStatus = function (text, ok) {
+        if (!status) return;
+        status.textContent = text;
+        status.classList.toggle("formular-status--ok", !!ok);
+      };
+      // Fallback: Nachricht im eigenen E-Mail-Programm vorbereiten, falls der Versand scheitert.
+      var mailFallback = function () {
+        var body = "Name: " + data.Name + "\n" + "E-Mail: " + data["E-Mail"] + "\n" +
+          "Telefon: " + data.Telefon + "\n" + "Bereich: " + areaText + "\n\n" + data.Nachricht;
+        setStatus("Die Anfrage konnte gerade nicht automatisch gesendet werden. Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Nachricht – bitte dort absenden. Alternativ erreichen Sie uns direkt unter " + recipient + ".");
+        location.href = "mailto:" + encodeURIComponent(recipient) +
+          "?subject=" + encodeURIComponent("Anfrage: " + areaText) + "&body=" + encodeURIComponent(body);
+      };
+      if (submit) submit.disabled = true;
+      setStatus("Ihre Anfrage wird gesendet …");
+      fetch("https://formsubmit.co/ajax/" + recipient, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
+      }).then(function (response) {
+        return response.json().then(function (json) {
+          if (!response.ok || String(json.success) !== "true") throw new Error(json.message || "Versand fehlgeschlagen");
+        });
+      }).then(function () {
+        form.reset();
+        setStatus("Vielen Dank! Ihre Anfrage ist angekommen. Sie erhalten zeitnah eine Antwort.", true);
+      }).catch(mailFallback).then(function () {
+        if (submit) submit.disabled = false;
+      });
     });
   }
   var year = document.getElementById("jahr");

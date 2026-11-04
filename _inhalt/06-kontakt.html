@@ -1,6 +1,6 @@
 pfad: kontakt/
 titel: Kontakt — BSSD | Gregor Nebel
-beschreibung: Gregor Nebel erreichen: info@bbsd-abi.de sowie schriftlich per WhatsApp oder Telegram unter 0176 41504753. Beratung, Training, Schulungen und Einzel-AAT®.
+beschreibung: Gregor Nebel erreichen: info@bssd-abi.de sowie schriftlich per WhatsApp oder Telegram unter 0176 41504753. Beratung, Training, Schulungen und Einzel-AAT®.
 aktiv: kontakt
 saeule: beratung
 ---
@@ -14,7 +14,7 @@ saeule: beratung
 
     <section class="sek sek--weiss">
       <div class="container hero__raster" style="align-items:start">
-        <form class="formular" id="anfrage" data-empfaenger="{EMAIL_ROH}">
+        <form class="formular" id="anfrage" data-empfaenger="{EMAIL_ROH}" action="https://formsubmit.co/{EMAIL_ROH}" method="POST">
           <p class="formular-status" id="kontakt-status" role="status">{KONTAKT_STATUS}</p>
           <div class="zwei">
             <label>Name *<input name="name" autocomplete="name" required /></label>
@@ -33,10 +33,11 @@ saeule: beratung
             </label>
           </div>
           <label>Ihre Nachricht *<textarea name="nachricht" required></textarea></label>
+          <label class="honig" aria-hidden="true">Bitte leer lassen<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
           <label class="check"><input type="checkbox" name="einwilligung" required /> <span>Ich habe die <a href="{R}datenschutz/">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden. *</span></label>
-          <div><button class="knopf" type="submit" {SEND_DISABLED}>E-Mail vorbereiten <span class="pfeil"></span></button></div>
+          <div><button class="knopf" type="submit" {SEND_DISABLED}>Anfrage senden <span class="pfeil"></span></button></div>
           <p class="leise" style="font-size:.9rem;margin:0">{KONTAKT_HINWEIS}</p>
-        <noscript><p class="formular-status">Zum Vorbereiten der Nachricht wird JavaScript benötigt. Schreiben Sie alternativ direkt an {EMAIL} oder nutzen Sie die Messenger-Links.</p></noscript>
+        <noscript><p class="formular-status">Zum Senden des Formulars wird JavaScript benötigt. Schreiben Sie alternativ direkt an {EMAIL} oder nutzen Sie die Messenger-Links.</p></noscript>
         </form>
 
         <ul class="kontaktdaten">

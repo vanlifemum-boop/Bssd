@@ -229,6 +229,8 @@ h1 { hyphens:none; }
 .formular .check input { width:18px; margin-top:5px; flex-shrink:0; }
 .formular-status { margin:0; padding:18px; border-radius:8px; background:#f6eedc; color:#67501d; font-size:.84rem; }
 .formular-status:empty { display:none; }
+.formular-status--ok { background:#e3eed5; color:#2f5130; }
+.formular .honig { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 .kontaktdaten { display:grid; gap:24px; list-style:none; padding:30px; margin:0; background:var(--papier); border-radius:12px; }
 .kontaktdaten small { display:block; text-transform:uppercase; font-size:.67rem; color:var(--text-leise); letter-spacing:.1em; margin-bottom:8px; }
 .kontaktdaten li { overflow-wrap:anywhere; }

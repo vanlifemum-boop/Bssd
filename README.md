@@ -34,7 +34,7 @@ python3 _bauen.py
 ```
 
 Kontaktangaben werden oben in `_bauen.py` (`STAMM`) gepflegt und beim Build auf
-allen Seiten übernommen. E-Mail für sämtliche Anfragen: **info@bbsd-abi.de**.
+allen Seiten übernommen. E-Mail für sämtliche Anfragen: **info@bssd-abi.de**.
 WhatsApp und Telegram sind für **schriftlichen Kontakt unter 0176 41504753**
 verlinkt; die internationale Nummer lautet **+4917641504753**.
 Die Nummer wird nicht als telefonische Erreichbarkeit beworben.

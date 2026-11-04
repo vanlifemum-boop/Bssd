@@ -14,7 +14,7 @@ QUELLE = WURZEL / "_inhalt"
 
 # ---- Kontaktangaben: zentral für alle Seiten ------------------------------
 STAMM = {
-    "email": "info@bbsd-abi.de",
+    "email": "info@bssd-abi.de",
     "messenger": "0176 41504753",  # Schriftlicher Kontakt, keine Anrufzusage
     "messenger_international": "+4917641504753",
     "telefon": "",    # Optional: separate Nummer für Telefonanrufe
@@ -145,7 +145,7 @@ def seite(meta, inhalt):
               .replace("{EMAIL_ROH}", html.escape(STAMM["email"].strip(), quote=True))
               .replace("{SEND_DISABLED}", "disabled")
               .replace("{KONTAKT_STATUS}", "" if STAMM["email"].strip() else "Die Kontaktmöglichkeit wird gerade eingerichtet. E-Mail-Anfragen sind noch nicht verfügbar.")
-              .replace("{KONTAKT_HINWEIS}", "Der Button öffnet Ihr E-Mail-Programm mit der vorbereiteten Nachricht. Versendet wird sie erst dort." if STAMM["email"].strip() else "Sobald die E-Mail-Adresse hinterlegt ist, können Sie hier eine Nachricht vorbereiten."))
+              .replace("{KONTAKT_HINWEIS}", "Ihre Anfrage wird direkt an " + html.escape(STAMM["email"].strip()) + " gesendet. Sie erhalten zeitnah eine Antwort." if STAMM["email"].strip() else "Sobald die E-Mail-Adresse hinterlegt ist, können Sie hier eine Anfrage senden."))
     return f"""<!DOCTYPE html>
 <html lang="de">
 <head>
