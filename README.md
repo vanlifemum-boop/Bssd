@@ -9,7 +9,7 @@ Veröffentlichung: Jeder Push auf `main` baut die Seiten und stellt sie über Gi
 |---|---|
 | `index.html` | Startseite: die drei Säulen, Einzel-AAT®, Zielgruppen |
 | `beratung/` | **Säule 01** – Systemische Familien-, Krisen- & Mobbingberatung, B2B, Zertifikate |
-| `sport/` | **Säule 02** – Personal Training (Boxen, Kickboxen, Kraft, Mobilität, funktionell), Ernährung |
+| `sport/` | **Säule 02** – Gruppen- und Kleingruppentraining (max. 8 Personen; Boxen, Kickboxen, Kraft, Mobilität, funktionell), Einzeltraining auf Anfrage, Ernährung |
 | `schulungen/` | **Säule 03** – Sicherheit, Gewaltschutz, Deeskalation, Gesprächsführung |
 | `anti-gewalt-training/` | Einzel-AAT® (Inhalte aus dem Flyer) |
 | `ueber-mich/`, `kontakt/`, `impressum/`, `datenschutz/` | Weitere Seiten |
