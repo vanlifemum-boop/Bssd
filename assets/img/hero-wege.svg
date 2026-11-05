@@ -20,6 +20,5 @@
 <path d="M333 566V376a92 92 0 0 1 184 0v190h-57V376a35 35 0 0 0-70 0v190Z" fill="#9b6e53"/>
 <path d="M319 552V362a92 92 0 0 1 184 0v190h-57V362a35 35 0 0 0-70 0v190Z" fill="url(#arch3)"/>
 <path d="M70 534V304a104 104 0 0 1 208 0M205 200a100 100 0 0 1 200 32M319 362a92 92 0 0 1 184 0" stroke="#f9f7e9" stroke-opacity=".32"/>
-<g font-family="Arial, sans-serif" font-size="12" fill="#183b3c"><text x="91" y="512">01</text><text x="223" y="478">02</text><text x="337" y="530">03</text></g>
 <g font-family="Arial, sans-serif" font-size="12" fill="#dce9ce"><text x="40" y="636">Beratung</text><text x="256" y="636">Sport</text><text x="476" y="636">Schulungen</text></g>
 </svg>
