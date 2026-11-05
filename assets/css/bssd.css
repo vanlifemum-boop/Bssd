@@ -172,7 +172,6 @@ h1 { hyphens:none; }
 .umschalter { background:#e7ecdf; border-bottom:1px solid var(--linie); }
 .umschalter__liste { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); }
 .umschalter a { display:flex; gap:13px; align-items:center; padding:15px 20px; text-decoration:none; font-size:.82rem; border-bottom:3px solid transparent; }
-.umschalter a span { font-size:.68rem; opacity:.75; }
 .umschalter a[aria-current="page"] { border-color:var(--akzent); font-weight:650; background:#ffffff55; }
 .umschalter a:hover { background:#ffffff77; }
 .karten { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; padding:0; }
@@ -186,17 +185,15 @@ h1 { hyphens:none; }
 .sek--tinte .karte { background:var(--tinte-2); border-color:#ffffff20; }
 .sek--tinte .karte li strong { color:white; }
 .leistungen { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--tinte); }
-.leistung { display:grid; grid-template-columns:40px 1fr; gap:8px 12px; padding:30px 24px 30px 0; border-bottom:1px solid var(--linie); }
-.leistung__nr { color:var(--akzent); font-size:.8rem; }
+.leistung { display:grid; grid-template-columns:1fr; gap:8px; padding:30px 24px 30px 0; border-bottom:1px solid var(--linie); }
 .leistung h3 { font-size:1.3rem; }
-.leistung p { grid-column:2; margin:0; color:var(--text-leise); font-size:.93rem; }
+.leistung p { margin:0; color:var(--text-leise); font-size:.93rem; }
 .tabelle { border-collapse:collapse; width:100%; font-size:.93rem; }
 .tabelle th,.tabelle td { padding:20px 18px; border-bottom:1px solid var(--linie); text-align:left; vertical-align:top; }
 .tabelle th { width:34%; }
 .tabelle td { color:var(--text-leise); }
-.schritte { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:30px; counter-reset:step; }
-.schritte li { counter-increment:step; }
-.schritte li::before { content:counter(step,decimal-leading-zero); display:block; color:var(--akzent); font-size:2.6rem; border-top:1px solid var(--linie); padding-top:20px; margin-bottom:15px; }
+.schritte { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:30px; }
+.schritte li { border-top:1px solid var(--linie); padding-top:20px; }
 .schritte h3 { font-size:1.2rem; margin-bottom:10px; }
 .schritte p { color:var(--text-leise); font-size:.91rem; }
 .chips { display:flex; flex-wrap:wrap; gap:10px; list-style:none; padding:0; margin:0; }
@@ -357,7 +354,6 @@ h1 { hyphens:none; }
   .tabelle th { padding-bottom:0; border-bottom:0; }
   .tabelle td { padding-top:8px; }
   .umschalter a { justify-content:center; gap:7px; padding:14px 3px; font-size:.75rem; }
-  .umschalter a span { font-size:.6rem; }
   .weiter a+a { border-left:0; }
   .fuss__raster { grid-template-columns:1fr 1fr; gap:35px 25px; }
   .fuss__raster>div:first-child { grid-column:1/-1; }

@@ -45,7 +45,7 @@ NAV = [
     ("anti-gewalt-training/", "Anti-Gewalt-Training", "aat"),
     ("ueber-mich/", "Über mich", "ueber"),
 ]
-SAEULEN = [("01", "Beratung", "beratung"), ("02", "Sport", "sport"), ("03", "Schulungen", "schulungen")]
+SAEULEN = [("Beratung", "beratung"), ("Sport", "sport"), ("Schulungen", "schulungen")]
 
 AKTIV_ATTR = ' aria-current="page"'
 
@@ -73,11 +73,11 @@ def kopf(r, aktiv):
 """
 
 def umschalter(r, aktiv):
-    if aktiv not in {k for _, _, k in SAEULEN}:
+    if aktiv not in {k for _, k in SAEULEN}:
         return ""
     punkte = "\n".join(
-        f'      <li><a href="{r}{k}/" data-s="{k}"{AKTIV_ATTR if k == aktiv else ""}><span>{n}</span>{t}</a></li>'
-        for n, t, k in SAEULEN
+        f'      <li><a href="{r}{k}/" data-s="{k}"{AKTIV_ATTR if k == aktiv else ""}>{t}</a></li>'
+        for t, k in SAEULEN
     )
     return f"""
   <nav class="umschalter" aria-label="Die drei Säulen">
@@ -99,9 +99,9 @@ def fuss(r):
         <div>
           <h4>Säulen</h4>
           <ul>
-            <li><a href="{r}beratung/">01 · Beratung</a></li>
-            <li><a href="{r}sport/">02 · Sport</a></li>
-            <li><a href="{r}schulungen/">03 · Schulungen</a></li>
+            <li><a href="{r}beratung/">Beratung</a></li>
+            <li><a href="{r}sport/">Sport</a></li>
+            <li><a href="{r}schulungen/">Schulungen</a></li>
             <li><a href="{r}anti-gewalt-training/">Einzel-AAT®</a></li>
           </ul>
         </div>
